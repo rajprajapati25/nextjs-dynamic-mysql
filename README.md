@@ -1,36 +1,117 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nextjs Dynamic MySQL
 
-## Getting Started
+A full-stack Next.js boilerplate featuring a secure user and admin authentication system. It includes protected routes and a complete CRUD system, allowing admins to easily manage users and database records.
 
-First, run the development server:
+## screenshot
+![image](full_screen_design.jpg)
+
+## Description
+
+This is a small admin/user management demo built with Next.js (App Router), React 19 and Tailwind CSS. It provides:
+- User signup/login/logout
+- Admin login and an admin console to create, edit, and delete users and admins
+- A local MySQL-backed database (scripts to initialize included)
+
+## Tech Used
+
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS
+- MySQL (mysql2)
+- lucide-react (icons)
+- XAMPP (recommended for local MySQL)
+
+## File structure (top-level)
+
+```
+nextjs_dynamic_mysql
+├── app/
+│   ├── admin/               # Admin dashboard and authentication pages
+│   ├── api/                 # API Routes
+│   │   └── auth/
+│   │       ├── admin/       # Admin-specific endpoints (listing, CRUD)
+│   │       └── user/        # User-specific endpoints
+│   ├── components/          # Reusable UI Components
+│   │   ├── admincomponents/ # Admin-specific layout & listings
+│   │   └── usercomponents/  # User-specific layout
+│   └── user/                # User dashboard pages
+├── lib/
+│   └── db.ts                # MySQL connection pooling setup
+├── public/                  # Static assets
+├── scripts/
+│   └── init-db.ts           # Automated database initialization script
+├── nextjs_dynamic_mysql_db.sql # Raw SQL Schema backup
+├── next.config.ts
+├── package.json
+└── tsconfig.json
+```
+
+## XAMPP / Database (quick setup)
+
+1. Start XAMPP and ensure MySQL is running (or use any local MySQL server).
+2. Export this data [nextjs_dynamic_mysql_db.sql](nextjs_dynamic_mysql_db.sql)
+3. Create an environment file at `.env.local` in the project root with:
+
+```
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD= 
+DB_NAME=nextjs_dynamic_mysql
+```
+
+3. Initialize the database and tables using the provided script (uses `mysql2`):
+
+```bash
+# from project root
+npx ts-node scripts/init-db.ts
+```
+
+The script will create the database `nextjs_dynamic_mysql` (unless you override `DB_NAME`) and create `users` and `admins` tables. It also inserts a default admin: `admin@example.com` / `admin123`.
+
+If you prefer phpMyAdmin, you can create the database `nextjs_dynamic_mysql` and import the schema manually (see `scripts/init-db.ts` for table definitions).
+
+## Installing & Running (local dev)
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Create `.env.local` as shown above.
+[.env.local](.env.local)
+
+3. Initialize the database (see step above).
+[nextjs_dynamic_mysql_db.sql](nextjs_dynamic_mysql_db.sql)
+
+4. Run the dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 and visit the admin console at `/admin/login` (use the default admin to sign in if needed).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Common env vars
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `DB_HOST` — database host (default: `localhost`)
+- `DB_USER` — database user (default: `root`)
+- `DB_PASSWORD` — database password (default: empty)
+- `DB_NAME` — database name (default used in scripts: `nextjs_dynamic_mysql`)
 
-## Learn More
+## Login ID and Password
 
-To learn more about Next.js, take a look at the following resources:
+| Role | User ID (Email) | Password |
+| :--- | :--- | :--- |
+| **User** | raj@gmail.com | raj123 |
+| **Admin** | admin@gmail.com | admin123 |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
+This project is provided under the MIT License. See the `LICENSE` file for details (or add one if needed).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## About
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Dev on: 2026-06-23 - Tuesday
